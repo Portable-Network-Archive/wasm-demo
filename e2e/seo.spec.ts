@@ -93,3 +93,13 @@ test("social preview image is exported", async ({ request }) => {
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/png");
 });
+
+test("sitemap includes all public canonical pages", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.ok()).toBe(true);
+  const xml = await response.text();
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  const site = "https://portable-network-archive.github.io/wasm-demo";
+  const expected = pages.map(({ path }) => `${site}${path}`);
+  expect(urls.sort()).toEqual(expected.sort());
+});
