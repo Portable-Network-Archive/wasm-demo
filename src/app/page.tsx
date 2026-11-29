@@ -1,6 +1,9 @@
 import styles from "./page.module.css";
 import Card from "@/components/Card";
 import CodeBlock from "@/components/CodeBlock";
+import { pageMetadata } from "@/lib/siteMetadata";
+
+export const metadata = pageMetadata("home");
 
 export default function Home() {
   return (
