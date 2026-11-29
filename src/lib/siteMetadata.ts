@@ -27,10 +27,38 @@ const pages = {
 
 export function pageMetadata(page: keyof typeof pages): Metadata {
   const { path, title, description } = pages[page];
+  // A URL object is resolved again against the route by Next.js.
+  const url = new URL(path, siteUrl).href;
+  const image = new URL("social-preview.png", siteUrl).href;
   return {
     title,
     description,
-    // A URL object is resolved again against the route by Next.js.
-    alternates: { canonical: new URL(path, siteUrl).href },
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      siteName: "Portable Network Archive",
+      title,
+      description,
+      url,
+      images: [
+        {
+          url: image,
+          width: 600,
+          height: 315,
+          alt: "PNA — Create and extract archives in your browser",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [
+        {
+          url: image,
+          alt: "PNA — Create and extract archives in your browser",
+        },
+      ],
+    },
   };
 }

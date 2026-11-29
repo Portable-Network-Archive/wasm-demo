@@ -31,6 +31,32 @@ for (const { path, title, description } of pages) {
       "href",
       `https://portable-network-archive.github.io/wasm-demo${path}`,
     );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      title,
+    );
+    const ogDescription = page.locator('meta[property="og:description"]');
+    await expect(ogDescription).toHaveAttribute("content", description);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `https://portable-network-archive.github.io/wasm-demo${path}`,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      "content",
+      title,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      "https://portable-network-archive.github.io/wasm-demo/social-preview.png",
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      "https://portable-network-archive.github.io/wasm-demo/social-preview.png",
+    );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       description,
@@ -60,4 +86,10 @@ test("extract instructions are available without JavaScript", async ({
   await expect(
     page.getByText("Open and extract .pna files", { exact: false }),
   ).toBeVisible();
+});
+
+test("social preview image is exported", async ({ request }) => {
+  const response = await request.get("/social-preview.png");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("image/png");
 });
