@@ -23,7 +23,7 @@ test.afterAll(() => {
 test.describe("Create page", () => {
   test("page renders after WASM dynamic import", async ({ page }) => {
     await page.goto("/create/");
-    await expect(page.locator("h1")).toHaveText("Create PNA Archive");
+    await expect(page.getByRole("button", { name: "Create" })).toBeVisible();
   });
 
   test("Create button is disabled when no files are added", async ({
