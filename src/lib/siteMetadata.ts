@@ -62,3 +62,7 @@ export function pageMetadata(page: keyof typeof pages): Metadata {
     },
   };
 }
+
+export function publicPageUrls(): string[] {
+  return Object.values(pages).map(({ path }) => new URL(path, siteUrl).href);
+}
