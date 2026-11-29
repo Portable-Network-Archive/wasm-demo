@@ -66,3 +66,23 @@ export function pageMetadata(page: keyof typeof pages): Metadata {
 export function publicPageUrls(): string[] {
   return Object.values(pages).map(({ path }) => new URL(path, siteUrl).href);
 }
+
+export function webApplication(page: "create" | "extract") {
+  const { path, description } = pages[page];
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: page === "create" ? "PNA Archive Creator" : "PNA File Extractor",
+    url: new URL(path, siteUrl).href,
+    description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript and WebAssembly.",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: 0,
+      priceCurrency: "USD",
+    },
+  };
+}
