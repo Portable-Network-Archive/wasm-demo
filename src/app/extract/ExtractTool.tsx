@@ -17,9 +17,7 @@ export default dynamic(
   {
     ssr: false,
     loading: () => (
-      <main className={styles["main"]}>
-        <p style={{ textAlign: "center" }}>Loading WebAssembly module...</p>
-      </main>
+      <p style={{ textAlign: "center" }}>Loading WebAssembly module...</p>
     ),
   },
 );
@@ -137,11 +135,7 @@ function Extract(pna: typeof import("pna")) {
   }
 
   return (
-    <main className={styles["main"]}>
-      <h1 className={styles["h1"]}>Extract PNA Archive</h1>
-      <p className={styles["steps"]}>
-        1. Drop .pna file &rarr; 2. Click Extract &rarr; 3. Download entries
-      </p>
+    <>
       <DropArea
         aria-label="Archive file to extract"
         onDragEnter={preventDefaults}
@@ -275,6 +269,6 @@ function Extract(pna: typeof import("pna")) {
           })}
         </ul>
       </div>
-    </main>
+    </>
   );
 }

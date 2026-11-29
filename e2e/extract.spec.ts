@@ -22,7 +22,7 @@ test.beforeAll(() => {
 test.describe("Extract page", () => {
   test("page renders after WASM dynamic import", async ({ page }) => {
     await page.goto("/extract/");
-    await expect(page.locator("h1")).toHaveText("Extract PNA Archive");
+    await expect(page.getByRole("button", { name: "Extract" })).toBeVisible();
   });
 
   test("Extract button is disabled when no archive is added", async ({

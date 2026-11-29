@@ -15,9 +15,7 @@ import type {
 export default dynamic(async () => Create, {
   ssr: false,
   loading: () => (
-    <main className={styles["main"]}>
-      <p style={{ textAlign: "center" }}>Loading WebAssembly module...</p>
-    </main>
+    <p style={{ textAlign: "center" }}>Loading WebAssembly module...</p>
   ),
 });
 
@@ -139,11 +137,7 @@ function Create() {
   }
 
   return (
-    <main className={styles["main"]}>
-      <h1 className={styles["h1"]}>Create PNA Archive</h1>
-      <p className={styles["steps"]}>
-        1. Drop files &rarr; 2. Click Create &rarr; 3. Download
-      </p>
+    <>
       <DropArea
         aria-label="Files to archive"
         onDragEnter={preventDefaults}
@@ -332,6 +326,6 @@ function Create() {
           </ul>
         </div>
       )}
-    </main>
+    </>
   );
 }
