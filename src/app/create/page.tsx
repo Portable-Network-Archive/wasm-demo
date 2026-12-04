@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/siteMetadata";
+import WebApplicationData from "@/components/WebApplicationData";
 import CreateTool from "./CreateTool";
 import styles from "./page.module.css";
 
@@ -7,6 +8,7 @@ export const metadata = pageMetadata("create");
 export default function Page() {
   return (
     <main className={styles["main"]}>
+      <WebApplicationData page="create" />
       <h1 className={styles["h1"]}>Create PNA Archive</h1>
       <p>
         Compress files into a .pna archive with optional password encryption.

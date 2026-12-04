@@ -103,3 +103,23 @@ test("sitemap includes all public canonical pages", async ({ request }) => {
   const expected = pages.map(({ path }) => `${site}${path}`);
   expect(urls.sort()).toEqual(expected.sort());
 });
+
+for (const [path, name] of [
+  ["/create/", "PNA Archive Creator"],
+  ["/extract/", "PNA File Extractor"],
+]) {
+  test(`static WebApplication data for ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const json = await page
+      .locator('script[type="application/ld+json"]')
+      .textContent();
+    expect(JSON.parse(json!)).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name,
+      url: `https://portable-network-archive.github.io/wasm-demo${path}`,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    });
+  });
+}
