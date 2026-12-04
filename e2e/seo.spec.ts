@@ -27,6 +27,10 @@ for (const { path, title, description } of pages) {
   test(`static metadata for ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://portable-network-archive.github.io/wasm-demo${path}`,
+    );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       description,
