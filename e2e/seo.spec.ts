@@ -33,3 +33,27 @@ for (const { path, title, description } of pages) {
     );
   });
 }
+
+test("create instructions are available without JavaScript", async ({
+  page,
+}) => {
+  await page.goto("/create/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Create PNA Archive",
+  );
+  await expect(
+    page.getByText("Compress files into a .pna archive", { exact: false }),
+  ).toBeVisible();
+});
+
+test("extract instructions are available without JavaScript", async ({
+  page,
+}) => {
+  await page.goto("/extract/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Extract PNA Archive",
+  );
+  await expect(
+    page.getByText("Open and extract .pna files", { exact: false }),
+  ).toBeVisible();
+});
